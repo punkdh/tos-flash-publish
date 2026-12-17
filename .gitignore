@@ -1,0 +1,27 @@
+# 凭证与密钥 —— 绝不入库
+*.pem
+*.key
+*.cer
+*.crt
+.volc-config.json
+*config.json
+.env
+.env.*
+credentials*
+*.token
+.gh-token
+certs/
+
+# 火山引擎/云 SDK 本地产物
+.volcengine/
+.acme.sh/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store

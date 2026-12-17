@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从 403 到 HTTPS 全绿 · 一个静态发布站的 48 小时攻坚</title>
+<style>
+  :root {
+    --bg: #0b0f14; --bg2: #10161e; --card: #151d27; --line: #243040;
+    --txt: #dbe4ee; --dim: #8fa0b3; --grn: #3ddc84; --red: #ff5c5c;
+    --amb: #ffb454; --blu: #5cb3ff; --pur: #b48cff;
+    --mono: 'SFMono-Regular', Consolas, 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--txt); font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.75; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* hero */
+  .hero { padding: 96px 0 64px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background:
+    radial-gradient(600px 300px at 20% 10%, rgba(61,220,132,.10), transparent),
+    radial-gradient(600px 300px at 80% 20%, rgba(92,179,255,.10), transparent); }
+  .hero > * { position: relative; }
+  .kicker { font-family: var(--mono); color: var(--grn); letter-spacing: 3px; font-size: 13px; }
+  h1 { font-size: 44px; font-weight: 800; margin: 18px 0 14px; letter-spacing: 1px; }
+  h1 .g { color: var(--grn); }
+  .sub { color: var(--dim); font-size: 17px; max-width: 640px; margin: 0 auto; }
+  .meta { margin-top: 26px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .meta b { color: var(--txt); font-weight: 600; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: -28px auto 0; max-width: 900px; position: relative; z-index: 2; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 10px; text-align: center; }
+  .stat .n { font-size: 30px; font-weight: 800; }
+  .stat .n.g { color: var(--grn); } .stat .n.r { color: var(--red); }
+  .stat .n.a { color: var(--amb); } .stat .n.p { color: var(--pur); }
+  .stat .l { color: var(--dim); font-size: 13px; margin-top: 4px; }
+
+  /* sections */
+  section { padding: 72px 0 0; }
+  h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  h2 .tag { font-size: 13px; font-weight: 600; color: var(--bg); background: var(--grn); border-radius: 6px; padding: 2px 10px; vertical-align: 4px; margin-right: 12px; font-family: var(--mono); }
+  .lead { color: var(--dim); max-width: 760px; margin-bottom: 30px; }
+
+  /* timeline */
+  .tl { position: relative; margin-left: 14px; padding-left: 34px; border-left: 2px solid var(--line); }
+  .tl-item { position: relative; padding-bottom: 34px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot { position: absolute; left: -43px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--grn); box-shadow: 0 0 0 4px rgba(61,220,132,.15); }
+  .tl-item.fight .tl-dot { background: var(--red); box-shadow: 0 0 0 4px rgba(255,92,92,.15); }
+  .tl-item.cert .tl-dot { background: var(--pur); box-shadow: 0 0 0 4px rgba(180,140,255,.15); }
+  .tl-time { font-family: var(--mono); color: var(--dim); font-size: 12.5px; letter-spacing: .5px; }
+  .tl-t { font-size: 19px; font-weight: 700; margin: 4px 0 8px; }
+  .tl-d { color: var(--dim); font-size: 15px; max-width: 820px; }
+  .tl-d b { color: var(--txt); }
+  code, .cd { font-family: var(--mono); font-size: 13px; background: #0d1420; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--blu); }
+  .cd-block { display: block; padding: 12px 16px; margin: 12px 0 0; white-space: pre-wrap; line-height: 1.7; color: var(--grn); }
+
+  /* boss cards */
+  .bosses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .boss { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 14px; padding: 24px; }
+  .boss .lv { font-family: var(--mono); font-size: 12px; color: var(--red); letter-spacing: 2px; }
+  .boss h3 { font-size: 18px; margin: 8px 0 4px; }
+  .boss .ec { font-family: var(--mono); font-size: 12px; color: var(--amb); background: rgba(255,180,84,.08); border-radius: 6px; padding: 2px 8px; display: inline-block; margin-bottom: 10px; }
+  .boss p { color: var(--dim); font-size: 14px; }
+  .boss .fix { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--grn); }
+
+  /* architecture */
+  .arch { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 34px; overflow-x: auto; }
+  .flow { display: flex; align-items: stretch; gap: 0; min-width: 860px; font-size: 13.5px; }
+  .node { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; text-align: center; }
+  .node .t { font-weight: 700; margin-bottom: 6px; }
+  .node .s { color: var(--dim); font-size: 12.5px; }
+  .node.hot { border-color: var(--grn); }
+  .node.hot .t { color: var(--grn); }
+  .arrow { display: flex; align-items: center; padding: 0 10px; color: var(--dim); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  .arrow .a { font-size: 18px; margin-left: 4px; color: var(--grn); }
+
+  /* lessons */
+  .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lesson { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--blu); border-radius: 12px; padding: 20px 22px; }
+  .lesson b { display: block; margin-bottom: 6px; font-size: 15.5px; }
+  .lesson p { color: var(--dim); font-size: 14px; }
+
+  /* cta / footer */
+  .cta { margin: 72px 0 0; background: linear-gradient(135deg, rgba(61,220,132,.10), rgba(92,179,255,.08)); border: 1px solid var(--line); border-radius: 16px; padding: 40px; text-align: center; }
+  .cta h2 { font-size: 24px; }
+  .cta .links { margin-top: 20px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; }
+  .btn.g { background: var(--grn); color: #06220f; }
+  .btn.o { border: 1px solid var(--line); color: var(--txt); background: var(--card); }
+  footer { margin-top: 64px; padding: 30px 0 50px; text-align: center; color: var(--dim); font-size: 13px; border-top: 1px solid var(--line); }
+  footer .mono { font-family: var(--mono); }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 30px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .bosses, .lessons { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; min-width: 0; }
+    .arrow { transform: rotate(90deg); justify-content: center; padding: 6px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">TOS-FLASH-PUBLISH · POSTMORTEM</div>
+    <h1>从 <span style="color:var(--red)">403</span> 到 <span class="g">HTTPS 全绿</span><br>一个静态发布站的 48 小时攻坚</h1>
+    <p class="sub">一台 AI Agent + 一位运维，两个人（一个人 + 一个 AI），把火山引擎对象存储从零打成公网可访问的临时发布站。全程报错码可追溯，三次 Boss 战，一次都没绕过去。</p>
+    <p class="meta"><b>2026-12-16 15:34</b> 第一条勘查日志 ── <b>2026-12-17 08:50</b> 端到端 200 ✅</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="n g">5</div><div class="l">攻坚阶段</div></div>
+    <div class="stat"><div class="n r">3</div><div class="l">隐形 Boss</div></div>
+    <div class="stat"><div class="n a">10+</div><div class="l">独立报错码</div></div>
+    <div class="stat"><div class="n p">¥0</div><div class="l">证书花费</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+<section>
+  <h2><span class="tag">TIMELINE</span>五幕攻坚编年史</h2>
+  <p class="lead">每一步的结论都有出处：官方文档、服务端 API 回读、或实测验证。以下时间线全部来自当时的真实工作日志。</p>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">12-16 · 15:34 - 15:45</div>
+      <div class="tl-t">第一幕 · 勘查建桶</div>
+      <div class="tl-d">volc CLI 不支持 TOS 签名 → 换官方 Python SDK <code>tos==2.9.3</code>。桶建成，子账号权限面极窄（bucket policy / website / lifecycle 全被拒）。第一个可用交付：<b>预签名 URL 匿名访问 200</b>——但 7 天就过期，不够。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">12-16 · 16:37 - 17:20</div>
+      <div class="tl-t">第二幕 · 域名绑定</div>
+      <div class="tl-d">绑定自定义域名触发 <b>域名归属校验</b>（EC 0016-00000014），而官方文档<b>不写 TXT 主机记录格式</b>。连续试错 6 个候选主机名全错，最终实锤：<code>_tos_verify.page</code>。CNAME 生效，<b>page.denghao.online</b> 上线（HTTPS 未配）。</div>
+    </div>
+    <div class="tl-item fight">
+      <div class="tl-dot"></div>
+      <div class="tl-time">12-16 · 17:22 - 23:57</div>
+      <div class="tl-t">第三幕 · 匿名 403 之战（最大 Boss）</div>
+      <div class="tl-d">一切配置就绪，匿名 GET 依然 403。像剥洋葱剥了三层：对象默认私有不继承桶 ACL → 开「上传对象ACL默认策略」<b>仍 403</b> → 桶级 PAB 四开关已确认关闭<b>仍 403</b>。深夜 23:40 官方文档实锤：<b>账号级「阻止公开访问」是独立于桶级的另一套四开关</b>（控制台左侧「安全设置」）。23:57 主账号关闭 → 端到端全通，第一页正式诞生。</div>
+    </div>
+    <div class="tl-item cert">
+      <div class="tl-dot"></div>
+      <div class="tl-time">12-17 · 00:20 - 08:50</div>
+      <div class="tl-t">第四幕 · HTTPS 证书</div>
+      <div class="tl-d">付费路线死胡同：连"免费测试证书"都因余额拒单。切 <b>acme.sh + Let's Encrypt</b> 零成本全自动：DNS-01 验证 → ECC 证书签发 → 导入火山证书中心。然后撞上最后一关 <code>Role must exist</code>——次日 CLI 攻坚发现服务关联角色 <b>ServiceRoleForTOSAgent 一直在</b>，缺的是 <b>SSLAccessTOSRolePolicy</b>。主账号挂策略 → API 重绑一次成功。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">12-17 · 08:50</div>
+      <div class="tl-t">终幕 · 收官</div>
+      <div class="tl-d"><code>CertStatus: CertUnbound → CertBound</code>，浏览器输入地址，绿色小锁亮起。<b>48 小时，全链路打通，证书花费 ¥0。</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="tag">BOSSES</span>三大隐形 Boss 战报</h2>
+  <p class="lead">每一战的特征都一样：所有"看得见的配置"全对，拒绝来自一个文档里轻描淡写、控制台里藏得很深的地方。</p>
+  <div class="bosses">
+    <div class="boss">
+      <div class="lv">BOSS ① · 对象层</div>
+      <h3>新对象默认私有</h3>
+      <div class="ec">EC 0003-00000032</div>
+      <p>桶 ACL 公共读 ≠ 对象公开。TOS 新对象默认私有，且桶 ACL 不会继承到对象上——文档明写「对象 ACL 优先级高于桶 ACL」。</p>
+      <div class="fix">✔ 上传时显式带 <code>acl=ACL_Public_Read</code></div>
+    </div>
+    <div class="boss">
+      <div class="lv">BOSS ② · 账号层</div>
+      <h3>账号级「阻止公开访问」</h3>
+      <div class="ec">EC 0003-00000015 · DetailErrCode 14006</div>
+      <p>桶级 PAB 关了没用——账号级另设一套四开关（2026-11 上线），开着时会直接拒绝授予公开 ACL/策略的写请求，还压制「对象ACL默认策略」的继承。文档几乎不提，控制台藏在「安全设置」里。</p>
+      <div class="fix">✔ 控制台左侧「安全设置」→ 账号级 PAB 全关</div>
+    </div>
+    <div class="boss">
+      <div class="lv">BOSS ③ · 跨服务层</div>
+      <h3>服务关联角色缺策略</h3>
+      <div class="ec">EC 0002-00000203 · InvalidRole</div>
+      <p>绑证书报 "Role must exist"。攻坚后发现角色 <b>ServiceRoleForTOSAgent 早已建好</b>——真正缺的是证书中心读取策略。子账号无权给角色挂策略，这是个"AI 能建、人才能配全"的边界。</p>
+      <div class="fix">✔ 主账号挂 <code>SSLAccessTOSRolePolicy</code> → 重绑即通</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="tag">ARCH</span>终态架构</h2>
+  <p class="lead">发布 = 一条命令；过期 = 自动的；HTTPS = 免费的。没有服务器，没有常驻进程，没有运维心智。</p>
+  <div class="arch">
+    <div class="flow">
+      <div class="node"><div class="t">写侧</div><div class="s">HTML → sha256[:8]<br>put_object 公共读<br>text/html; charset</div></div>
+      <div class="arrow">内容寻址<span class="a">→</span></div>
+      <div class="node"><div class="t">桶侧</div><div class="s">website 托管<br>策略 Allow * GetObject<br>生命周期 14 天清理</div></div>
+      <div class="arrow">CNAME<span class="a">→</span></div>
+      <div class="node"><div class="t">DNS</div><div class="s">自定义域名<br>归属 TXT 校验<br>_tos_verify</div></div>
+      <div class="arrow">绑定证书<span class="a">→</span></div>
+      <div class="node"><div class="t">TLS</div><div class="s">Let's Encrypt 免费签<br>证书中心托管<br>CertBound</div></div>
+      <div class="arrow">HTTPS 200<span class="a">→</span></div>
+      <div class="node hot"><div class="t">访客</div><div class="s">公网直达<br>浏览器直接预览<br>14 天自动过期</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="tag">LESSONS</span>沉淀出的五条方法论</h2>
+  <p class="lead">这次能赢不是因为运气，是因为每次拒绝都逼着把"我认为配好了"变成"我验证过配好了"。</p>
+  <div class="lessons">
+    <div class="lesson"><b>① 分层鉴权清单</b><p>403 是同一个长相，来源可以是六层：IAM → 对象 ACL → 桶 ACL → 桶策略 → 桶级 PAB → 账号级 PAB。从内向外逐层排除，任何一层都不能跳。</p></div>
+    <div class="lesson"><b>② 「独立两套开关」模式</b><p>PAB、证书授权都存在桶级/账号级两套互不通气的配置。只查一层必然漏——云产品文档尤其爱写桶级、不写账号级。</p></div>
+    <div class="lesson"><b>③ 免费证书是完全替代</b><p>证书服务计费拒单时，acme.sh + DNS API 自动签发零成本走通，导入证书中心后可接入任意云产品，90 天轮换全自动。</p></div>
+    <div class="lesson"><b>④ AI Agent 的权限边界</b><p>能自建的（服务关联角色建出来了）≠ 能配全的（挂策略要主账号）。设计自动化时要预留一份「主账号一次性动作」清单并显式交接。</p></div>
+    <div class="lesson"><b>⑤ 代理视角不可信</b><p>沙箱/公司代理返回的 502、伪造 Server 头会严重误导排障。外网可达性必须换独立视角（公共 DNS、外部 fetch）交叉验证。</p></div>
+    <div class="lesson"><b>⑥ SDK 坑要集中记账</b><p>content= 关键字、ACLType 枚举、桶策略传 JSON 字符串、PEM 真实换行、config 的 current 是字符串 profiles 是 dict——每个坑当时记一笔，事后一次复盘成 checklist。</p></div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>整条路已经铺好了</h2>
+  <p class="lead" style="margin:10px auto 0">两个脚本 + 一份避坑清单 + 完整编年史，全部开源。你也可以在 10 分钟内拥有自己的临时发布站。</p>
+  <div class="links">
+    <a class="btn g" href="https://github.com/punkdh/tos-flash-publish">GitHub 仓库 → punkdh/tos-flash-publish</a>
+    <a class="btn o" href="https://github.com/punkdh/tos-flash-publish/blob/main/docs/JOURNEY.md">完整编年史 JOURNEY.md</a>
+    <a class="btn o" href="https://www.volcengine.com/product/tos">火山引擎 TOS 官网</a>
+  </div>
+</div>
+
+<footer>
+  <p>Built with an AI agent + one ops engineer · <span class="mono">2026-12-17</span></p>
+  <p class="mono" style="margin-top:6px; opacity:.6">本页由 tos-flash-publish 自动发布 · 14 天后自动过期 · 内容哈希寻址</p>
+</footer>
+</div>
+</body>
+</html>
