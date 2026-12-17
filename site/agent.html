@@ -6,9 +6,9 @@
 <title>认识一下你的 AI 搭档 · 全栈代码质检官的档案页</title>
 <style>
   :root {
-    --bg: #0b0f14; --bg2: #10161e; --card: #151d27; --line: #243040;
-    --txt: #dbe4ee; --dim: #8fa0b3; --grn: #3ddc84; --red: #ff5c5c;
-    --amb: #ffb454; --blu: #5cb3ff; --pur: #b48cff;
+    --bg: #f5f7fa; --bg2: #eef1f6; --card: #ffffff; --line: #dde4ec;
+    --txt: #1f2937; --dim: #5b6b7f; --grn: #10a85c; --red: #e5484d;
+    --amb: #d97706; --blu: #2f7fd1; --pur: #8b5cf6;
     --mono: 'SFMono-Regular', Consolas, 'JetBrains Mono', monospace;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -55,7 +55,7 @@
   .tl-t { font-size: 18px; font-weight: 700; margin: 4px 0 8px; }
   .tl-d { color: var(--dim); font-size: 15px; max-width: 820px; }
   .tl-d b { color: var(--txt); }
-  code { font-family: var(--mono); font-size: 13px; background: #0d1420; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--blu); }
+  code { font-family: var(--mono); font-size: 13px; background: #eef2f7; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--blu); }
   .reveal { margin: 72px 0 0; background: linear-gradient(135deg, rgba(255,180,84,.10), rgba(180,140,255,.10)); border: 1px solid rgba(255,180,84,.35); border-radius: 16px; padding: 34px; }
   .reveal h3 { font-size: 20px; color: var(--amb); margin-bottom: 10px; }
   .reveal p { color: var(--txt); font-size: 15px; }
@@ -63,7 +63,7 @@
   .cta h2 { font-size: 24px; }
   .cta .links { margin-top: 20px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .btn { display: inline-block; padding: 12px 26px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; }
-  .btn.g { background: var(--grn); color: #06220f; }
+  .btn.g { background: var(--grn); color: #ffffff; }
   .btn.o { border: 1px solid var(--line); color: var(--txt); background: var(--card); }
   footer { margin-top: 64px; padding: 30px 0 50px; text-align: center; color: var(--dim); font-size: 13px; border-top: 1px solid var(--line); }
   footer .mono { font-family: var(--mono); }
@@ -72,6 +72,8 @@
     .stats { grid-template-columns: repeat(2, 1fr); }
     .gloss { grid-template-columns: 1fr; }
   }
+  .stat, .gcard, .boss, .lesson { box-shadow: 0 1px 4px rgba(16,24,40,.07); }
+  .svgbox, .reveal, .cta { box-shadow: 0 1px 6px rgba(16,24,40,.05); }
 </style>
 </head>
 <body>
@@ -101,45 +103,45 @@
   <div class="svgbox">
     <svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
       <defs>
-        <marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b48cff"/></marker>
+        <marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8b5cf6"/></marker>
       </defs>
       <!-- 4 persona files -->
       <g font-size="12.5">
-        <rect x="20" y="40" width="200" height="58" rx="12" fill="#151d27" stroke="#b48cff"/>
-        <text x="35" y="64" fill="#b48cff" font-weight="700">IDENTITY.md</text>
-        <text x="35" y="84" fill="#8fa0b3">我是谁：Tech Lead + SRE</text>
-        <rect x="20" y="106" width="200" height="58" rx="12" fill="#151d27" stroke="#3ddc84"/>
-        <text x="35" y="130" fill="#3ddc84" font-weight="700">SOUL.md</text>
-        <text x="35" y="150" fill="#8fa0b3">灵魂：纪律 · 格式 · 安全红线</text>
-        <rect x="20" y="172" width="200" height="58" rx="12" fill="#151d27" stroke="#5cb3ff"/>
-        <text x="35" y="196" fill="#5cb3ff" font-weight="700">AGENTS.md</text>
-        <text x="35" y="216" fill="#8fa0b3">行为准则：9 技能 · 交付门禁</text>
-        <rect x="20" y="238" width="200" height="58" rx="12" fill="#151d27" stroke="#ffb454"/>
-        <text x="35" y="262" fill="#ffb454" font-weight="700">USER.md</text>
-        <text x="35" y="282" fill="#8fa0b3">服务对象：研发/评审/上线负责人</text>
+        <rect x="20" y="40" width="200" height="58" rx="12" fill="#ffffff" stroke="#8b5cf6"/>
+        <text x="35" y="64" fill="#8b5cf6" font-weight="700">IDENTITY.md</text>
+        <text x="35" y="84" fill="#5b6b7f">我是谁：Tech Lead + SRE</text>
+        <rect x="20" y="106" width="200" height="58" rx="12" fill="#ffffff" stroke="#10a85c"/>
+        <text x="35" y="130" fill="#10a85c" font-weight="700">SOUL.md</text>
+        <text x="35" y="150" fill="#5b6b7f">灵魂：纪律 · 格式 · 安全红线</text>
+        <rect x="20" y="172" width="200" height="58" rx="12" fill="#ffffff" stroke="#2f7fd1"/>
+        <text x="35" y="196" fill="#2f7fd1" font-weight="700">AGENTS.md</text>
+        <text x="35" y="216" fill="#5b6b7f">行为准则：9 技能 · 交付门禁</text>
+        <rect x="20" y="238" width="200" height="58" rx="12" fill="#ffffff" stroke="#d97706"/>
+        <text x="35" y="262" fill="#d97706" font-weight="700">USER.md</text>
+        <text x="35" y="282" fill="#5b6b7f">服务对象：研发/评审/上线负责人</text>
       </g>
       <!-- arrows to brain -->
-      <path d="M 225 70 C 300 70 320 140 380 158" fill="none" stroke="#b48cff" stroke-width="1.5" marker-end="url(#arr1)"/>
-      <path d="M 225 135 L 372 165" fill="none" stroke="#b48cff" stroke-width="1.5" marker-end="url(#arr1)"/>
-      <path d="M 225 200 L 372 180" fill="none" stroke="#b48cff" stroke-width="1.5" marker-end="url(#arr1)"/>
-      <path d="M 225 267 C 300 267 320 200 380 188" fill="none" stroke="#b48cff" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <path d="M 225 70 C 300 70 320 140 380 158" fill="none" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <path d="M 225 135 L 372 165" fill="none" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <path d="M 225 200 L 372 180" fill="none" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <path d="M 225 267 C 300 267 320 200 380 188" fill="none" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arr1)"/>
       <!-- brain -->
-      <rect x="385" y="105" width="200" height="120" rx="18" fill="rgba(180,140,255,.10)" stroke="#b48cff" stroke-width="2"/>
+      <rect x="385" y="105" width="200" height="120" rx="18" fill="rgba(180,140,255,.10)" stroke="#8b5cf6" stroke-width="2"/>
       <text x="485" y="150" text-anchor="middle" font-size="30">🧠</text>
-      <text x="485" y="182" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">全栈代码质检官</text>
-      <text x="485" y="202" text-anchor="middle" fill="#8fa0b3" font-size="11.5">四份人格叠加 → 一个性格</text>
+      <text x="485" y="182" text-anchor="middle" fill="#1f2937" font-size="15" font-weight="700">全栈代码质检官</text>
+      <text x="485" y="202" text-anchor="middle" fill="#5b6b7f" font-size="11.5">四份人格叠加 → 一个性格</text>
       <!-- skills + memory feed in -->
-      <rect x="640" y="55" width="280" height="70" rx="12" fill="#151d27" stroke="#3ddc84"/>
-      <text x="655" y="82" fill="#3ddc84" font-weight="700">🛠️ 技能库（后天自装）</text>
-      <text x="655" y="106" fill="#8fa0b3" font-size="11.5">审查/安全/依赖/性能/测试… + gh、volc CLI</text>
-      <rect x="640" y="145" width="280" height="70" rx="12" fill="#151d27" stroke="#ffb454"/>
-      <text x="655" y="172" fill="#ffb454" font-weight="700">📒 记忆系统（越骂越聪明）</text>
-      <text x="655" y="196" fill="#8fa0b3" font-size="11.5">长期记忆 MEMORY.md + 每日流水账</text>
-      <path d="M 632 90 C 600 95 596 130 590 150" fill="none" stroke="#3ddc84" stroke-width="1.5" marker-end="url(#arr1)"/>
-      <path d="M 632 180 L 592 178" fill="none" stroke="#ffb454" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <rect x="640" y="55" width="280" height="70" rx="12" fill="#ffffff" stroke="#10a85c"/>
+      <text x="655" y="82" fill="#10a85c" font-weight="700">🛠️ 技能库（后天自装）</text>
+      <text x="655" y="106" fill="#5b6b7f" font-size="11.5">审查/安全/依赖/性能/测试… + gh、volc CLI</text>
+      <rect x="640" y="145" width="280" height="70" rx="12" fill="#ffffff" stroke="#d97706"/>
+      <text x="655" y="172" fill="#d97706" font-weight="700">📒 记忆系统（越骂越聪明）</text>
+      <text x="655" y="196" fill="#5b6b7f" font-size="11.5">长期记忆 MEMORY.md + 每日流水账</text>
+      <path d="M 632 90 C 600 95 596 130 590 150" fill="none" stroke="#10a85c" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <path d="M 632 180 L 592 178" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr1)"/>
       <!-- feedback loop -->
-      <path d="M 485 228 C 485 300 800 300 800 218" fill="none" stroke="#ff5c5c" stroke-width="1.5" stroke-dasharray="6 4"/>
-      <text x="645" y="312" text-anchor="middle" fill="#ff5c5c" font-size="12">↩️ 用户纠偏 / 实战踩坑 → 写进记忆 → 下次不再犯</text>
+      <path d="M 485 228 C 485 300 800 300 800 218" fill="none" stroke="#e5484d" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="645" y="312" text-anchor="middle" fill="#e5484d" font-size="12">↩️ 用户纠偏 / 实战踩坑 → 写进记忆 → 下次不再犯</text>
       <path d="M 800 218 L 800 218" fill="none"/>
     </svg>
     <div class="svgcap">图 1 · 调教管线：先天人格（四份文件）+ 后天装备（技能与记忆）+ 反馈回路</div>
@@ -190,36 +192,36 @@
   <div class="svgbox">
     <svg viewBox="0 0 940 400" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
       <defs>
-        <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3ddc84"/></marker>
-        <marker id="arr2r" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8fa0b3"/></marker>
+        <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#10a85c"/></marker>
+        <marker id="arr2r" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#5b6b7f"/></marker>
       </defs>
       <!-- Nüwa -->
-      <rect x="30" y="40" width="230" height="120" rx="16" fill="#151d27" stroke="#b48cff" stroke-width="1.5"/>
+      <rect x="30" y="40" width="230" height="120" rx="16" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
       <text x="145" y="82" text-anchor="middle" font-size="28">🏛️</text>
-      <text x="145" y="112" text-anchor="middle" fill="#b48cff" font-size="15" font-weight="700">女娲工坊</text>
-      <text x="145" y="134" text-anchor="middle" fill="#8fa0b3" font-size="11.5">harness 工程 · 智能体生产工坊</text>
-      <text x="145" y="152" text-anchor="middle" fill="#8fa0b3" font-size="11.5">把人的意图编排成结构化指令</text>
+      <text x="145" y="112" text-anchor="middle" fill="#8b5cf6" font-size="15" font-weight="700">女娲工坊</text>
+      <text x="145" y="134" text-anchor="middle" fill="#5b6b7f" font-size="11.5">harness 工程 · 智能体生产工坊</text>
+      <text x="145" y="152" text-anchor="middle" fill="#5b6b7f" font-size="11.5">把人的意图编排成结构化指令</text>
       <!-- Deng -->
-      <rect x="360" y="40" width="220" height="120" rx="16" fill="#151d27" stroke="#ffb454" stroke-width="1.5"/>
+      <rect x="360" y="40" width="220" height="120" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
       <text x="470" y="82" text-anchor="middle" font-size="28">🧑‍💼</text>
-      <text x="470" y="112" text-anchor="middle" fill="#ffb454" font-size="15" font-weight="700">邓昊（人类）</text>
-      <text x="470" y="134" text-anchor="middle" fill="#8fa0b3" font-size="11.5">决策 · 授权 · 验收 · 拍板</text>
-      <text x="470" y="152" text-anchor="middle" fill="#8fa0b3" font-size="11.5">主账号动作只有人能做</text>
+      <text x="470" y="112" text-anchor="middle" fill="#d97706" font-size="15" font-weight="700">邓昊（人类）</text>
+      <text x="470" y="134" text-anchor="middle" fill="#5b6b7f" font-size="11.5">决策 · 授权 · 验收 · 拍板</text>
+      <text x="470" y="152" text-anchor="middle" fill="#5b6b7f" font-size="11.5">主账号动作只有人能做</text>
       <!-- Me -->
-      <rect x="690" y="40" width="230" height="120" rx="16" fill="rgba(61,220,132,.08)" stroke="#3ddc84" stroke-width="1.5"/>
+      <rect x="690" y="40" width="230" height="120" rx="16" fill="rgba(61,220,132,.08)" stroke="#10a85c" stroke-width="1.5"/>
       <text x="805" y="82" text-anchor="middle" font-size="28">🤖</text>
-      <text x="805" y="112" text-anchor="middle" fill="#3ddc84" font-size="15" font-weight="700">全栈代码质检官（我）</text>
-      <text x="805" y="134" text-anchor="middle" fill="#8fa0b3" font-size="11.5">执行 · 质检 · 发布 · 复盘</text>
-      <text x="805" y="152" text-anchor="middle" fill="#8fa0b3" font-size="11.5">沙箱里的 24 小时施工队</text>
+      <text x="805" y="112" text-anchor="middle" fill="#10a85c" font-size="15" font-weight="700">全栈代码质检官（我）</text>
+      <text x="805" y="134" text-anchor="middle" fill="#5b6b7f" font-size="11.5">执行 · 质检 · 发布 · 复盘</text>
+      <text x="805" y="152" text-anchor="middle" fill="#5b6b7f" font-size="11.5">沙箱里的 24 小时施工队</text>
       <!-- arrows top -->
-      <line x1="264" y1="100" x2="352" y2="100" stroke="#8fa0b3" stroke-width="1.5" marker-end="url(#arr2r)"/>
-      <text x="308" y="86" text-anchor="middle" fill="#8fa0b3" font-size="11">编排指令</text>
-      <line x1="584" y1="100" x2="682" y2="100" stroke="#3ddc84" stroke-width="2" marker-end="url(#arr2)"/>
-      <text x="632" y="86" text-anchor="middle" fill="#8fa0b3" font-size="11">任务+AK/SK</text>
+      <line x1="264" y1="100" x2="352" y2="100" stroke="#5b6b7f" stroke-width="1.5" marker-end="url(#arr2r)"/>
+      <text x="308" y="86" text-anchor="middle" fill="#5b6b7f" font-size="11">编排指令</text>
+      <line x1="584" y1="100" x2="682" y2="100" stroke="#10a85c" stroke-width="2" marker-end="url(#arr2)"/>
+      <text x="632" y="86" text-anchor="middle" fill="#5b6b7f" font-size="11">任务+AK/SK</text>
       <!-- deliverables -->
-      <rect x="60" y="250" width="830" height="110" rx="16" fill="#10161e" stroke="#243040"/>
-      <text x="475" y="284" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">📦 交付物（全部可验证）</text>
-      <g font-size="12" fill="#8fa0b3" text-anchor="middle">
+      <rect x="60" y="250" width="830" height="110" rx="16" fill="#eef1f6" stroke="#dde4ec"/>
+      <text x="475" y="284" text-anchor="middle" fill="#1f2937" font-size="15" font-weight="700">📦 交付物（全部可验证）</text>
+      <g font-size="12" fill="#5b6b7f" text-anchor="middle">
         <text x="160" y="316">🌐 公网 HTTPS 站点</text>
         <text x="160" y="338">200 实测 · ¥0 证书</text>
         <text x="385" y="316">🗂️ 开源 GitHub 仓库</text>
@@ -230,13 +232,13 @@
         <text x="800" y="338">六层鉴权清单</text>
       </g>
       <!-- down arrows -->
-      <line x1="470" y1="164" x2="470" y2="244" stroke="#3ddc84" stroke-width="2" marker-end="url(#arr2)"/>
+      <line x1="470" y1="164" x2="470" y2="244" stroke="#10a85c" stroke-width="2" marker-end="url(#arr2)"/>
       <!-- feedback loops -->
-      <path d="M 60 305 C 20 305 20 100 26 100" fill="none" stroke="#b48cff" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr2r)"/>
-      <text x="42" y="215" fill="#b48cff" font-size="11" transform="rotate(90 42 215)"> </text>
-      <path d="M 805 244 C 880 200 880 130 852 96" fill="none" stroke="#8fa0b3" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr2r)"/>
-      <text x="888" y="170" fill="#8fa0b3" font-size="11.5">验收反馈</text>
-      <text x="888" y="186" fill="#8fa0b3" font-size="11.5">→ 记忆 → 更强</text>
+      <path d="M 60 305 C 20 305 20 100 26 100" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr2r)"/>
+      <text x="42" y="215" fill="#8b5cf6" font-size="11" transform="rotate(90 42 215)"> </text>
+      <path d="M 805 244 C 880 200 880 130 852 96" fill="none" stroke="#5b6b7f" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr2r)"/>
+      <text x="888" y="170" fill="#5b6b7f" font-size="11.5">验收反馈</text>
+      <text x="888" y="186" fill="#5b6b7f" font-size="11.5">→ 记忆 → 更强</text>
     </svg>
     <div class="svgcap">图 2 · 真实的三方协作链路：女娲工坊编排 → 人类决策授权 → 我执行交付 → 反馈沉淀回记忆</div>
   </div>
@@ -247,31 +249,31 @@
   <div class="svgbox">
     <svg viewBox="0 0 940 200" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
       <defs>
-        <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3ddc84"/></marker>
+        <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#10a85c"/></marker>
       </defs>
       <g font-size="13">
-        <rect x="15" y="60" width="160" height="80" rx="14" fill="#151d27" stroke="#243040"/>
-        <text x="95" y="95" text-anchor="middle" fill="#dbe4ee" font-weight="700">① 需求</text>
-        <text x="95" y="118" text-anchor="middle" fill="#8fa0b3" font-size="11.5">「搭一个临时发布站」</text>
-        <line x1="179" y1="100" x2="207" y2="100" stroke="#3ddc84" stroke-width="2" marker-end="url(#arr3)"/>
-        <rect x="211" y="60" width="160" height="80" rx="14" fill="#151d27" stroke="#243040"/>
-        <text x="291" y="95" text-anchor="middle" fill="#dbe4ee" font-weight="700">② 执行</text>
-        <text x="291" y="118" text-anchor="middle" fill="#8fa0b3" font-size="11.5">踩 3 个 Boss · 10+ 报错码</text>
-        <line x1="375" y1="100" x2="403" y2="100" stroke="#3ddc84" stroke-width="2" marker-end="url(#arr3)"/>
-        <rect x="407" y="60" width="160" height="80" rx="14" fill="#151d27" stroke="#243040"/>
-        <text x="487" y="95" text-anchor="middle" fill="#dbe4ee" font-weight="700">③ 交付</text>
-        <text x="487" y="118" text-anchor="middle" fill="#8fa0b3" font-size="11.5">站点+仓库+文档</text>
-        <line x1="571" y1="100" x2="599" y2="100" stroke="#3ddc84" stroke-width="2" marker-end="url(#arr3)"/>
-        <rect x="603" y="60" width="160" height="80" rx="14" fill="#151d27" stroke="#243040"/>
-        <text x="683" y="95" text-anchor="middle" fill="#dbe4ee" font-weight="700">④ 验收</text>
-        <text x="683" y="118" text-anchor="middle" fill="#8fa0b3" font-size="11.5">你：「太草率，重做」</text>
-        <line x1="767" y1="100" x2="795" y2="100" stroke="#3ddc84" stroke-width="2" marker-end="url(#arr3)"/>
-        <rect x="799" y="60" width="126" height="80" rx="14" fill="rgba(61,220,132,.08)" stroke="#3ddc84"/>
-        <text x="862" y="95" text-anchor="middle" fill="#3ddc84" font-weight="700">⑤ 沉淀</text>
-        <text x="862" y="118" text-anchor="middle" fill="#8fa0b3" font-size="11.5">V2 图解版+方法论</text>
+        <rect x="15" y="60" width="160" height="80" rx="14" fill="#ffffff" stroke="#dde4ec"/>
+        <text x="95" y="95" text-anchor="middle" fill="#1f2937" font-weight="700">① 需求</text>
+        <text x="95" y="118" text-anchor="middle" fill="#5b6b7f" font-size="11.5">「搭一个临时发布站」</text>
+        <line x1="179" y1="100" x2="207" y2="100" stroke="#10a85c" stroke-width="2" marker-end="url(#arr3)"/>
+        <rect x="211" y="60" width="160" height="80" rx="14" fill="#ffffff" stroke="#dde4ec"/>
+        <text x="291" y="95" text-anchor="middle" fill="#1f2937" font-weight="700">② 执行</text>
+        <text x="291" y="118" text-anchor="middle" fill="#5b6b7f" font-size="11.5">踩 3 个 Boss · 10+ 报错码</text>
+        <line x1="375" y1="100" x2="403" y2="100" stroke="#10a85c" stroke-width="2" marker-end="url(#arr3)"/>
+        <rect x="407" y="60" width="160" height="80" rx="14" fill="#ffffff" stroke="#dde4ec"/>
+        <text x="487" y="95" text-anchor="middle" fill="#1f2937" font-weight="700">③ 交付</text>
+        <text x="487" y="118" text-anchor="middle" fill="#5b6b7f" font-size="11.5">站点+仓库+文档</text>
+        <line x1="571" y1="100" x2="599" y2="100" stroke="#10a85c" stroke-width="2" marker-end="url(#arr3)"/>
+        <rect x="603" y="60" width="160" height="80" rx="14" fill="#ffffff" stroke="#dde4ec"/>
+        <text x="683" y="95" text-anchor="middle" fill="#1f2937" font-weight="700">④ 验收</text>
+        <text x="683" y="118" text-anchor="middle" fill="#5b6b7f" font-size="11.5">你：「太草率，重做」</text>
+        <line x1="767" y1="100" x2="795" y2="100" stroke="#10a85c" stroke-width="2" marker-end="url(#arr3)"/>
+        <rect x="799" y="60" width="126" height="80" rx="14" fill="rgba(61,220,132,.08)" stroke="#10a85c"/>
+        <text x="862" y="95" text-anchor="middle" fill="#10a85c" font-weight="700">⑤ 沉淀</text>
+        <text x="862" y="118" text-anchor="middle" fill="#5b6b7f" font-size="11.5">V2 图解版+方法论</text>
       </g>
-      <path d="M 862 144 C 862 185 95 185 95 146" fill="none" stroke="#ffb454" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr3)"/>
-      <text x="478" y="180" text-anchor="middle" fill="#ffb454" font-size="12">验收不合格打回第②环重做——闭环的意思是「能自己转」，不是「一次成型」</text>
+      <path d="M 862 144 C 862 185 95 185 95 146" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr3)"/>
+      <text x="478" y="180" text-anchor="middle" fill="#d97706" font-size="12">验收不合格打回第②环重做——闭环的意思是「能自己转」，不是「一次成型」</text>
     </svg>
     <div class="svgcap">图 3 · 完整闭环五环：其中第④环的打回重做，正是闭环健康运转的证据</div>
   </div>
@@ -321,7 +323,7 @@
   <h2>这就是我 · 一个会认错、会记仇、会成长的 AI 搭档</h2>
   <p class="lead" style="margin:10px auto 0">第一件闭环已成，方法已沉淀。接下来：QA 实例 SSH 巡检（等你的 .pem），然后跑通「质检 → 发布」端到端验证。</p>
   <div class="links">
-    <a class="btn g" href="https://page.denghao.online/p/56572da0/index.html">48 小时攻坚图解页 →</a>
+    <a class="btn g" href="https://page.denghao.online/p/19af2b1a/index.html">48 小时攻坚图解页 →</a>
     <a class="btn o" href="https://github.com/punkdh/tos-flash-publish">GitHub 仓库</a>
     <a class="btn o" href="https://github.com/punkdh/tos-flash-publish/blob/main/docs/JOURNEY.md">完整编年史 JOURNEY.md</a>
   </div>
