@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>从 403 到 HTTPS 全绿 · 一个静态发布站的 48 小时攻坚</title>
+<title>给小白看懂：从 403 到 HTTPS 全绿 · 48 小时攻坚图解</title>
 <style>
   :root {
     --bg: #0b0f14; --bg2: #10161e; --card: #151d27; --line: #243040;
@@ -12,20 +12,20 @@
     --mono: 'SFMono-Regular', Consolas, 'JetBrains Mono', monospace;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg); color: var(--txt); font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.75; }
+  body { background: var(--bg); color: var(--txt); font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.8; font-size: 16px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
   /* hero */
-  .hero { padding: 96px 0 64px; text-align: center; position: relative; overflow: hidden; }
+  .hero { padding: 90px 0 56px; text-align: center; position: relative; overflow: hidden; }
   .hero::before { content: ''; position: absolute; inset: 0; background:
     radial-gradient(600px 300px at 20% 10%, rgba(61,220,132,.10), transparent),
     radial-gradient(600px 300px at 80% 20%, rgba(92,179,255,.10), transparent); }
   .hero > * { position: relative; }
   .kicker { font-family: var(--mono); color: var(--grn); letter-spacing: 3px; font-size: 13px; }
-  h1 { font-size: 44px; font-weight: 800; margin: 18px 0 14px; letter-spacing: 1px; }
+  h1 { font-size: 42px; font-weight: 800; margin: 18px 0 14px; letter-spacing: 1px; line-height: 1.3; }
   h1 .g { color: var(--grn); }
-  .sub { color: var(--dim); font-size: 17px; max-width: 640px; margin: 0 auto; }
-  .meta { margin-top: 26px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .sub { color: var(--dim); font-size: 17px; max-width: 680px; margin: 0 auto; }
+  .meta { margin-top: 24px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
   .meta b { color: var(--txt); font-weight: 600; }
 
   /* stats */
@@ -38,13 +38,32 @@
 
   /* sections */
   section { padding: 72px 0 0; }
-  h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  h2 { font-size: 27px; font-weight: 800; margin-bottom: 10px; }
   h2 .tag { font-size: 13px; font-weight: 600; color: var(--bg); background: var(--grn); border-radius: 6px; padding: 2px 10px; vertical-align: 4px; margin-right: 12px; font-family: var(--mono); }
-  .lead { color: var(--dim); max-width: 760px; margin-bottom: 30px; }
+  .lead { color: var(--dim); max-width: 780px; margin-bottom: 26px; }
+  .lead b { color: var(--txt); }
+
+  /* 小白翻译条 */
+  .plain { margin: 14px 0 0; background: rgba(92,179,255,.07); border: 1px dashed rgba(92,179,255,.35); border-radius: 10px; padding: 12px 16px; font-size: 14.5px; color: var(--txt); }
+  .plain::before { content: '🧒 小白翻译'; display: inline-block; font-size: 12px; font-weight: 700; color: var(--blu); background: rgba(92,179,255,.12); border-radius: 6px; padding: 1px 8px; margin-right: 10px; vertical-align: 1px; }
+
+  /* svg 容器 */
+  .svgbox { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 20px 14px; margin-top: 18px; overflow-x: auto; }
+  .svgbox svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .svgcap { text-align: center; color: var(--dim); font-size: 13px; margin-top: 10px; font-family: var(--mono); }
+
+  /* 名词卡 */
+  .gloss { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .gcard .ic { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px; }
+  .gcard b { font-size: 16px; }
+  .gcard .en { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-left: 8px; }
+  .gcard p { color: var(--dim); font-size: 14px; margin-top: 6px; }
+  .gcard p b { color: var(--txt); font-size: 14px; }
 
   /* timeline */
   .tl { position: relative; margin-left: 14px; padding-left: 34px; border-left: 2px solid var(--line); }
-  .tl-item { position: relative; padding-bottom: 34px; }
+  .tl-item { position: relative; padding-bottom: 36px; }
   .tl-item:last-child { padding-bottom: 0; }
   .tl-dot { position: absolute; left: -43px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--grn); box-shadow: 0 0 0 4px rgba(61,220,132,.15); }
   .tl-item.fight .tl-dot { background: var(--red); box-shadow: 0 0 0 4px rgba(255,92,92,.15); }
@@ -54,7 +73,6 @@
   .tl-d { color: var(--dim); font-size: 15px; max-width: 820px; }
   .tl-d b { color: var(--txt); }
   code, .cd { font-family: var(--mono); font-size: 13px; background: #0d1420; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--blu); }
-  .cd-block { display: block; padding: 12px 16px; margin: 12px 0 0; white-space: pre-wrap; line-height: 1.7; color: var(--grn); }
 
   /* boss cards */
   .bosses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -64,17 +82,6 @@
   .boss .ec { font-family: var(--mono); font-size: 12px; color: var(--amb); background: rgba(255,180,84,.08); border-radius: 6px; padding: 2px 8px; display: inline-block; margin-bottom: 10px; }
   .boss p { color: var(--dim); font-size: 14px; }
   .boss .fix { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--grn); }
-
-  /* architecture */
-  .arch { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 34px; overflow-x: auto; }
-  .flow { display: flex; align-items: stretch; gap: 0; min-width: 860px; font-size: 13.5px; }
-  .node { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; text-align: center; }
-  .node .t { font-weight: 700; margin-bottom: 6px; }
-  .node .s { color: var(--dim); font-size: 12.5px; }
-  .node.hot { border-color: var(--grn); }
-  .node.hot .t { color: var(--grn); }
-  .arrow { display: flex; align-items: center; padding: 0 10px; color: var(--dim); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
-  .arrow .a { font-size: 18px; margin-left: 4px; color: var(--grn); }
 
   /* lessons */
   .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -95,9 +102,7 @@
   @media (max-width: 860px) {
     h1 { font-size: 30px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .bosses, .lessons { grid-template-columns: 1fr; }
-    .flow { flex-direction: column; min-width: 0; }
-    .arrow { transform: rotate(90deg); justify-content: center; padding: 6px 0; }
+    .gloss, .bosses, .lessons { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -105,17 +110,17 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">TOS-FLASH-PUBLISH · POSTMORTEM</div>
-    <h1>从 <span style="color:var(--red)">403</span> 到 <span class="g">HTTPS 全绿</span><br>一个静态发布站的 48 小时攻坚</h1>
-    <p class="sub">一台 AI Agent + 一位运维，两个人（一个人 + 一个 AI），把火山引擎对象存储从零打成公网可访问的临时发布站。全程报错码可追溯，三次 Boss 战，一次都没绕过去。</p>
-    <p class="meta"><b>2026-12-16 15:34</b> 第一条勘查日志 ── <b>2026-12-17 08:50</b> 端到端 200 ✅</p>
+    <div class="kicker">TOS-FLASH-PUBLISH · 图解故事版 V2</div>
+    <h1>一个不懂云的实习生来问：<br>「你们 48 小时到底在跟谁打架？」</h1>
+    <p class="sub">这是一个真实事件：<b>一个人 + 一个 AI</b>，48 小时内从零搭出一个公网可访问、带 HTTPS 的临时发布站。这一版不讲黑话——每一段都配「小白翻译」和图，看不懂算我们输。</p>
+    <p class="meta"><b>2026-12-16 15:34</b> 第一条日志 ── <b>2026-12-17 08:50</b> 浏览器绿锁亮起 ✅</p>
   </div>
 </header>
 
 <div class="wrap">
   <div class="stats">
     <div class="stat"><div class="n g">5</div><div class="l">攻坚阶段</div></div>
-    <div class="stat"><div class="n r">3</div><div class="l">隐形 Boss</div></div>
+    <div class="stat"><div class="n r">3</div><div class="l">隐形 Boss（卡点）</div></div>
     <div class="stat"><div class="n a">10+</div><div class="l">独立报错码</div></div>
     <div class="stat"><div class="n p">¥0</div><div class="l">证书花费</div></div>
   </div>
@@ -123,45 +128,231 @@
 
 <div class="wrap">
 <section>
-  <h2><span class="tag">TIMELINE</span>五幕攻坚编年史</h2>
+  <h2><span class="tag">STEP 0</span>先花 60 秒搞懂 4 个名词</h2>
+  <p class="lead">整个故事只用到 4 个东西。每个都用生活里的东西打比方，后面出现时你就认识了。</p>
+  <div class="gloss">
+    <div class="gcard">
+      <div class="ic" style="background:rgba(61,220,132,.12)">🗄️</div>
+      <b>桶<span class="en">Bucket · TOS</span></b>
+      <p>云上的<b>快递柜</b>。把网页文件（一个 HTML）放进去，它就替你保管。火山引擎的这种柜子叫 TOS。</p>
+    </div>
+    <div class="gcard">
+      <div class="ic" style="background:rgba(255,180,84,.12)">🔗</div>
+      <b>域名<span class="en">Domain</span></b>
+      <p>快递柜的<b>门牌号</b>。柜子在机房里有个难记的原始地址，域名 <code>page.denghao.online</code> 就是给它挂的、人能记住的门牌。</p>
+    </div>
+    <div class="gcard">
+      <div class="ic" style="background:rgba(255,92,92,.12)">🔒</div>
+      <b>ACL · 权限</b>
+      <p>柜门的<b>锁</b>。默认全锁着（私有）——好事，防止别人乱看。要公开访问，得明确告诉它「这格柜子谁都能开」。</p>
+    </div>
+    <div class="gcard" style="grid-column: 1 / 2;">
+      <div class="ic" style="background:rgba(92,179,255,.12)">🛡️</div>
+      <b>HTTPS 证书</b>
+      <p>包裹外面的<b>加密信封</b>。浏览器地址栏的绿锁 = 数据全程加密、门牌是真的。正式名字叫 TLS 证书。</p>
+    </div>
+    <div class="gcard" style="grid-column: 2 / 4;">
+      <div class="ic" style="background:rgba(180,140,255,.12)">⛔</div>
+      <b>403 · 故事反派</b>
+      <p>HTTP 报错码，意思是<b>「我知道你想要它，但我不给你」</b>。整个故事 = 一路 403、一路找锁、最后全解锁。</p>
+    </div>
+  </div>
+  <div class="svgbox">
+    <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+      <defs>
+        <marker id="arrA" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3ddc84"/></marker>
+      </defs>
+      <!-- step 1: file -> cabinet -->
+      <rect x="30" y="60" width="200" height="110" rx="14" fill="#151d27" stroke="#243040"/>
+      <text x="130" y="100" text-anchor="middle" fill="#3ddc84" font-size="26">📄</text>
+      <text x="130" y="132" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">一个网页文件</text>
+      <text x="130" y="155" text-anchor="middle" fill="#8fa0b3" font-size="12.5">index.html</text>
+      <line x1="240" y1="115" x2="300" y2="115" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrA)"/>
+      <text x="270" y="102" text-anchor="middle" fill="#8fa0b3" font-size="11.5">放进柜子</text>
+      <!-- step 2: cabinet -->
+      <rect x="310" y="60" width="200" height="110" rx="14" fill="#151d27" stroke="#ffb454"/>
+      <text x="410" y="100" text-anchor="middle" fill="#ffb454" font-size="26">🗄️</text>
+      <text x="410" y="132" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">云上的快递柜</text>
+      <text x="410" y="155" text-anchor="middle" fill="#8fa0b3" font-size="12.5">TOS 桶 · page-denghao-online</text>
+      <line x1="520" y1="115" x2="580" y2="115" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrA)"/>
+      <text x="550" y="102" text-anchor="middle" fill="#8fa0b3" font-size="11.5">挂门牌</text>
+      <!-- step 3: domain -->
+      <rect x="590" y="60" width="130" height="110" rx="14" fill="#151d27" stroke="#5cb3ff"/>
+      <text x="655" y="100" text-anchor="middle" fill="#5cb3ff" font-size="26">🚪</text>
+      <text x="655" y="132" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">门牌号</text>
+      <text x="655" y="155" text-anchor="middle" fill="#8fa0b3" font-size="12">自定义域名</text>
+      <line x1="725" y1="115" x2="775" y2="115" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrA)"/>
+      <!-- step 4: visitor -->
+      <rect x="780" y="45" width="100" height="140" rx="14" fill="rgba(61,220,132,.08)" stroke="#3ddc84"/>
+      <text x="830" y="90" text-anchor="middle" fill="#3ddc84" font-size="26">👀</text>
+      <text x="830" y="120" text-anchor="middle" fill="#dbe4ee" font-size="14" font-weight="700">访客</text>
+      <text x="830" y="142" text-anchor="middle" fill="#8fa0b3" font-size="12">输网址</text>
+      <text x="830" y="162" text-anchor="middle" fill="#8fa0b3" font-size="12">直接打开</text>
+      <!-- caption -->
+      <text x="450" y="212" text-anchor="middle" fill="#8fa0b3" font-size="13">目标：任何人输一个网址 → 网页直接在浏览器打开（还得带绿锁 🔒）</text>
+    </svg>
+    <div class="svgcap">图 1 · 这次要搭的东西，拆开就这么 4 件</div>
+  </div>
+</section>
+</div>
+
+<div class="wrap">
+<section>
+  <h2><span class="tag">FLOW</span>一张图看懂：访客输入网址后发生了什么</h2>
+  <p class="lead">后面讲的每一战，都发生在这张图的某一步上。先记住这条路线：<b>访客 → 问路（DNS）→ 取件（TOS 桶）→ 开箱（浏览器）</b>。</p>
+  <div class="svgbox">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+      <defs>
+        <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3ddc84"/></marker>
+        <marker id="arrBd" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8fa0b3"/></marker>
+      </defs>
+      <!-- visitor -->
+      <rect x="25" y="90" width="170" height="130" rx="16" fill="#151d27" stroke="#3ddc84" stroke-width="1.5"/>
+      <circle cx="110" cy="135" r="26" fill="rgba(61,220,132,.12)"/>
+      <text x="110" y="145" text-anchor="middle" font-size="24">🧑‍💻</text>
+      <text x="110" y="188" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">访客</text>
+      <text x="110" y="208" text-anchor="middle" fill="#8fa0b3" font-size="12">浏览器输入网址</text>
+      <!-- DNS -->
+      <rect x="255" y="90" width="180" height="130" rx="16" fill="#151d27" stroke="#5cb3ff" stroke-width="1.5"/>
+      <text x="345" y="135" text-anchor="middle" font-size="26">📖</text>
+      <text x="345" y="170" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">DNS 问路</text>
+      <text x="345" y="192" text-anchor="middle" fill="#8fa0b3" font-size="12">互联网的电话簿</text>
+      <text x="345" y="210" text-anchor="middle" fill="#8fa0b3" font-size="12">门牌号 → 柜子真实地址</text>
+      <!-- TOS -->
+      <rect x="495" y="90" width="180" height="130" rx="16" fill="#151d27" stroke="#ffb454" stroke-width="1.5"/>
+      <text x="585" y="135" text-anchor="middle" font-size="26">🗄️</text>
+      <text x="585" y="170" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">TOS 桶取件</text>
+      <text x="585" y="192" text-anchor="middle" fill="#8fa0b3" font-size="12">先查锁：你有权限吗？</text>
+      <text x="585" y="210" text-anchor="middle" fill="#ffb454" font-size="12">没权限 → 403 ⛔</text>
+      <!-- browser -->
+      <rect x="735" y="90" width="140" height="130" rx="16" fill="rgba(61,220,132,.08)" stroke="#3ddc84" stroke-width="1.5"/>
+      <text x="805" y="135" text-anchor="middle" font-size="26">🖥️</text>
+      <text x="805" y="170" text-anchor="middle" fill="#dbe4ee" font-size="15" font-weight="700">浏览器开箱</text>
+      <text x="805" y="192" text-anchor="middle" fill="#8fa0b3" font-size="12">渲染网页</text>
+      <text x="805" y="210" text-anchor="middle" fill="#3ddc84" font-size="12">绿锁 🔒 = HTTPS</text>
+      <!-- arrows -->
+      <line x1="205" y1="155" x2="248" y2="155" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrB)"/>
+      <text x="226" y="142" text-anchor="middle" fill="#8fa0b3" font-size="11.5">①问路</text>
+      <line x1="442" y1="155" x2="488" y2="155" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrB)"/>
+      <text x="464" y="142" text-anchor="middle" fill="#8fa0b3" font-size="11.5">②取件</text>
+      <line x1="682" y1="155" x2="728" y2="155" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrB)"/>
+      <text x="704" y="142" text-anchor="middle" fill="#8fa0b3" font-size="11.5">③开箱</text>
+      <!-- return path -->
+      <path d="M 805 230 L 805 258 L 110 258 L 110 228" fill="none" stroke="#8fa0b3" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrBd)"/>
+      <text x="457" y="250" text-anchor="middle" fill="#8fa0b3" font-size="12">网页内容原路送回访客屏幕（全程加密信封 🛡️）</text>
+      <!-- step badges -->
+      <circle cx="25" cy="60" r="0" fill="none"/>
+    </svg>
+    <div class="svgcap">图 2 · 一个请求的完整旅程。三场 Boss 战全部发生在第②步「查锁」这里</div>
+  </div>
+  <div class="plain">访客其实只做了一件事——输网址、等网页。剩下的问路、取件、查锁全是云在后台干，而「查锁没查明白」就是我们 48 小时的全部剧情。</div>
+</section>
+</div>
+
+<div class="wrap">
+<section>
+  <h2><span class="tag">THE ONION</span>为什么 403 这么难查？因为它是一颗六层洋葱</h2>
+  <p class="lead">403 报错永远是同一句「没权限」，但<b>拒绝你的可能来自六层锁中的任何一层</b>。我们前两战就是：拆了三层锁全是对的，最后发现真凶在最外层——而且文档里几乎没写。查锁的顺序：从最内层往外，一层都不能跳。</p>
+  <div class="svgbox">
+    <svg viewBox="0 0 940 470" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+      <!-- layer 6 outermost: account PAB -->
+      <rect x="30" y="30" width="620" height="410" rx="22" fill="rgba(255,92,92,.10)" stroke="#ff5c5c" stroke-width="2.5"/>
+      <text x="60" y="62" fill="#ff5c5c" font-size="14" font-weight="700">第⑥层 · 账号级「阻止公开访问」PAB ★真凶在这</text>
+      <!-- layer 5 -->
+      <rect x="75" y="80" width="530" height="330" rx="18" fill="rgba(255,180,84,.08)" stroke="#ffb454" stroke-width="1.5"/>
+      <text x="100" y="108" fill="#ffb454" font-size="13.5" font-weight="700">第⑤层 · 桶级「阻止公开访问」PAB</text>
+      <!-- layer 4 -->
+      <rect x="120" y="130" width="440" height="250" rx="16" fill="#151d27" stroke="#5cb3ff" stroke-width="1.5"/>
+      <text x="145" y="158" fill="#5cb3ff" font-size="13.5" font-weight="700">第④层 · 桶策略 Bucket Policy</text>
+      <!-- layer 3 -->
+      <rect x="165" y="180" width="350" height="170" rx="14" fill="#10161e" stroke="#b48cff" stroke-width="1.5"/>
+      <text x="190" y="208" fill="#b48cff" font-size="13.5" font-weight="700">第③层 · 桶 ACL</text>
+      <!-- layer 2 -->
+      <rect x="210" y="230" width="260" height="90" rx="12" fill="#0b0f14" stroke="#3ddc84" stroke-width="1.5"/>
+      <text x="340" y="256" text-anchor="middle" fill="#3ddc84" font-size="13.5" font-weight="700">第②层 · 对象 ACL</text>
+      <text x="340" y="276" text-anchor="middle" fill="#8fa0b3" font-size="11.5">每一个文件的门锁</text>
+      <!-- layer 1 center -->
+      <circle cx="340" cy="300" r="24" fill="rgba(92,179,255,.15)" stroke="#5cb3ff"/>
+      <text x="340" y="296" text-anchor="middle" fill="#5cb3ff" font-size="11.5" font-weight="700">第①层</text>
+      <text x="340" y="310" text-anchor="middle" fill="#5cb3ff" font-size="11.5" font-weight="700">IAM 身份</text>
+      <!-- right annotations -->
+      <g font-size="13">
+        <rect x="680" y="40" width="240" height="60" rx="10" fill="#151d27" stroke="#ff5c5c"/>
+        <text x="695" y="64" fill="#ff5c5c" font-weight="700">整个账号的总闸</text>
+        <text x="695" y="84" fill="#8fa0b3" font-size="11.5">开着时：里头五层全对也白搭</text>
+        <rect x="680" y="115" width="240" height="55" rx="10" fill="#151d27" stroke="#243040"/>
+        <text x="695" y="138" fill="#dbe4ee" font-weight="700" font-size="12.5">桶上的总闸（跟⑥长得一样）</text>
+        <text x="695" y="157" fill="#8fa0b3" font-size="11.5">两套开关互不通气</text>
+        <rect x="680" y="185" width="240" height="55" rx="10" fill="#151d27" stroke="#243040"/>
+        <text x="695" y="208" fill="#dbe4ee" font-weight="700" font-size="12.5">挂在桶上的公告牌</text>
+        <text x="695" y="227" fill="#8fa0b3" font-size="11.5">「任何人可读取件」写在这里</text>
+        <rect x="680" y="255" width="240" height="55" rx="10" fill="#151d27" stroke="#243040"/>
+        <text x="695" y="278" fill="#dbe4ee" font-weight="700" font-size="12.5">整个柜子的默认锁</text>
+        <text x="695" y="297" fill="#8fa0b3" font-size="11.5">公共读设在这</text>
+        <rect x="680" y="325" width="240" height="55" rx="10" fill="#151d27" stroke="#243040"/>
+        <text x="695" y="348" fill="#dbe4ee" font-weight="700" font-size="12.5">单个文件自己的锁</text>
+        <text x="695" y="367" fill="#8fa0b3" font-size="11.5">新文件默认私有 · Boss ①</text>
+        <rect x="680" y="395" width="240" height="45" rx="10" fill="#151d27" stroke="#243040"/>
+        <text x="695" y="417" fill="#dbe4ee" font-weight="700" font-size="12.5">你是谁？钥匙对不对</text>
+        <text x="695" y="434" fill="#8fa0b3" font-size="11.5">匿名访客＝没钥匙</text>
+      </g>
+      <!-- arrow to culprit -->
+      <path d="M 675 60 Q 655 55 645 45" fill="none" stroke="#ff5c5c" stroke-width="1.5" marker-end="url(#arrBd)"/>
+    </svg>
+    <div class="svgcap">图 3 · 403 六层洋葱。排障时从中心往外逐层验证；本次三场 Boss 分布在 ②⑤⑥ 层</div>
+  </div>
+  <div class="plain">为什么最外层最难发现？因为报错不告诉你是哪一层拒绝的——它只说「没权限」。就像快递柜取不出件，可能是柜门锁着、可能是格子锁着、也可能是整栋楼断电了，柜子只丢给你一句「取件失败」。</div>
+</section>
+</div>
+
+<div class="wrap">
+<section>
+  <h2><span class="tag">TIMELINE</span>五幕攻坚：每一步都发生了什么</h2>
   <p class="lead">每一步的结论都有出处：官方文档、服务端 API 回读、或实测验证。以下时间线全部来自当时的真实工作日志。</p>
   <div class="tl">
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-time">12-16 · 15:34 - 15:45</div>
-      <div class="tl-t">第一幕 · 勘查建桶</div>
-      <div class="tl-d">volc CLI 不支持 TOS 签名 → 换官方 Python SDK <code>tos==2.9.3</code>。桶建成，子账号权限面极窄（bucket policy / website / lifecycle 全被拒）。第一个可用交付：<b>预签名 URL 匿名访问 200</b>——但 7 天就过期，不够。</div>
+      <div class="tl-t">第一幕 · 勘查建桶：先把柜子租下来</div>
+      <div class="tl-d">volc CLI 不支持 TOS 签名 → 换官方 Python SDK <code>tos==2.9.3</code>。桶建成，但子账号权限很窄（建策略 / 开网站托管 / 设清理规则全被拒）。第一个可用成果：<b>预签名 URL 能匿名访问</b>——但 7 天就过期，等于给访客发一张会过期的临时通行证，不行。</div>
+      <div class="plain">翻译：快递柜租好了，先用「限时通行证」验证了这条路能走通——但我们要的是「永久开放」，得继续。</div>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-time">12-16 · 16:37 - 17:20</div>
-      <div class="tl-t">第二幕 · 域名绑定</div>
-      <div class="tl-d">绑定自定义域名触发 <b>域名归属校验</b>（EC 0016-00000014），而官方文档<b>不写 TXT 主机记录格式</b>。连续试错 6 个候选主机名全错，最终实锤：<code>_tos_verify.page</code>。CNAME 生效，<b>page.denghao.online</b> 上线（HTTPS 未配）。</div>
+      <div class="tl-t">第二幕 · 域名绑定：给柜子挂门牌</div>
+      <div class="tl-d">挂门牌要先证明「柜子真是你的」（域名归属校验，<code>EC 0016-00000014</code>），方法是在 DNS 里加一条 TXT 记录——但官方文档<b>不写这条记录该叫什么名字</b>。连续试错 6 个候选全错，最终实锤：<code>_tos_verify.page</code>。CNAME 生效，<b>page.denghao.online</b> 上线（此时还没有 HTTPS）。</div>
+      <div class="plain">翻译：物业要求在楼栋登记本上签个名才给挂牌，但登记本格式说明书没印。猜了 6 次签名格式，第 7 次对了，门牌挂上了。</div>
     </div>
     <div class="tl-item fight">
       <div class="tl-dot"></div>
       <div class="tl-time">12-16 · 17:22 - 23:57</div>
       <div class="tl-t">第三幕 · 匿名 403 之战（最大 Boss）</div>
-      <div class="tl-d">一切配置就绪，匿名 GET 依然 403。像剥洋葱剥了三层：对象默认私有不继承桶 ACL → 开「上传对象ACL默认策略」<b>仍 403</b> → 桶级 PAB 四开关已确认关闭<b>仍 403</b>。深夜 23:40 官方文档实锤：<b>账号级「阻止公开访问」是独立于桶级的另一套四开关</b>（控制台左侧「安全设置」）。23:57 主账号关闭 → 端到端全通，第一页正式诞生。</div>
+      <div class="tl-d">一切配置就绪，匿名访问依然 403。剥洋葱三层：① 新对象默认私有、不继承桶 ACL → 开「上传对象ACL默认策略」<b>仍 403</b> → 桶级 PAB 四开关确认全关<b>仍 403</b>。深夜 23:40 官方文档实锤：<b>账号级「阻止公开访问」是独立于桶级的另一套四开关</b>（藏在控制台左侧「安全设置」）。23:57 主账号关闭 → 端到端全通，第一页正式诞生。</div>
+      <div class="plain">翻译：柜门开了、格子锁也开了、楼层闸也拉了——还是取不出件。最后发现是<b>整栋楼的总闸</b>没拉，而这个总闸藏在大楼配电室最里面，说明书一句没提。</div>
     </div>
     <div class="tl-item cert">
       <div class="tl-dot"></div>
       <div class="tl-time">12-17 · 00:20 - 08:50</div>
-      <div class="tl-t">第四幕 · HTTPS 证书</div>
-      <div class="tl-d">付费路线死胡同：连"免费测试证书"都因余额拒单。切 <b>acme.sh + Let's Encrypt</b> 零成本全自动：DNS-01 验证 → ECC 证书签发 → 导入火山证书中心。然后撞上最后一关 <code>Role must exist</code>——次日 CLI 攻坚发现服务关联角色 <b>ServiceRoleForTOSAgent 一直在</b>，缺的是 <b>SSLAccessTOSRolePolicy</b>。主账号挂策略 → API 重绑一次成功。</div>
+      <div class="tl-t">第四幕 · HTTPS 证书：免费的加密信封</div>
+      <div class="tl-d">付费路线死胡同：连「免费测试证书」都因余额拒单。切 <b>acme.sh + Let's Encrypt</b> 零成本全自动：DNS-01 验证 → ECC 证书签发 → 导入火山证书中心。然后撞上最后一关 <code>Role must exist</code>——次日攻坚发现服务关联角色 <b>ServiceRoleForTOSAgent 一直在</b>，缺的是证书读取授权 <b>SSLAccessTOSRolePolicy</b>。主账号挂策略 → 重绑一次成功。</div>
+      <div class="plain">翻译：花钱买信封被拒收，改找免费印刷厂（Let's Encrypt）自己印，质量还一样。最后盖章环节又被卡——不是章丢了，是保管章的柜子没授权给装信封的人。</div>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-time">12-17 · 08:50</div>
       <div class="tl-t">终幕 · 收官</div>
-      <div class="tl-d"><code>CertStatus: CertUnbound → CertBound</code>，浏览器输入地址，绿色小锁亮起。<b>48 小时，全链路打通，证书花费 ¥0。</b></div>
+      <div class="tl-d"><code>CertStatus: CertUnbound → CertBound</code>，浏览器输入网址，绿锁亮起。<b>48 小时，全链路打通，证书花费 ¥0。</b></div>
+      <div class="plain">翻译：现在任何人输 <code>page.denghao.online/...</code> 都能直接看到网页，还带绿锁。这事成了。</div>
     </div>
   </div>
 </section>
+</div>
 
+<div class="wrap">
 <section>
   <h2><span class="tag">BOSSES</span>三大隐形 Boss 战报</h2>
-  <p class="lead">每一战的特征都一样：所有"看得见的配置"全对，拒绝来自一个文档里轻描淡写、控制台里藏得很深的地方。</p>
+  <p class="lead">每一战的特征都一样：<b>所有「看得见的配置」全对</b>，拒绝来自一个文档里轻描淡写、控制台里藏得很深的地方。</p>
   <div class="bosses">
     <div class="boss">
       <div class="lv">BOSS ① · 对象层</div>
@@ -174,40 +365,132 @@
       <div class="lv">BOSS ② · 账号层</div>
       <h3>账号级「阻止公开访问」</h3>
       <div class="ec">EC 0003-00000015 · DetailErrCode 14006</div>
-      <p>桶级 PAB 关了没用——账号级另设一套四开关（2026-11 上线），开着时会直接拒绝授予公开 ACL/策略的写请求，还压制「对象ACL默认策略」的继承。文档几乎不提，控制台藏在「安全设置」里。</p>
+      <p>桶级 PAB 关了没用——账号级另设一套四开关（2026-11 上线），开着时直接拒绝授予公开 ACL/策略的写请求，还压制「对象ACL默认策略」的继承。文档几乎不提，控制台藏在「安全设置」里。</p>
       <div class="fix">✔ 控制台左侧「安全设置」→ 账号级 PAB 全关</div>
     </div>
     <div class="boss">
       <div class="lv">BOSS ③ · 跨服务层</div>
       <h3>服务关联角色缺策略</h3>
       <div class="ec">EC 0002-00000203 · InvalidRole</div>
-      <p>绑证书报 "Role must exist"。攻坚后发现角色 <b>ServiceRoleForTOSAgent 早已建好</b>——真正缺的是证书中心读取策略。子账号无权给角色挂策略，这是个"AI 能建、人才能配全"的边界。</p>
+      <p>绑证书报 "Role must exist"。攻坚后发现角色 <b>ServiceRoleForTOSAgent 早已建好</b>——真正缺的是证书中心读取授权。子账号无权给角色挂策略，这是「AI 能建、人才能配全」的边界。</p>
       <div class="fix">✔ 主账号挂 <code>SSLAccessTOSRolePolicy</code> → 重绑即通</div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2><span class="tag">ARCH</span>终态架构</h2>
-  <p class="lead">发布 = 一条命令；过期 = 自动的；HTTPS = 免费的。没有服务器，没有常驻进程，没有运维心智。</p>
-  <div class="arch">
-    <div class="flow">
-      <div class="node"><div class="t">写侧</div><div class="s">HTML → sha256[:8]<br>put_object 公共读<br>text/html; charset</div></div>
-      <div class="arrow">内容寻址<span class="a">→</span></div>
-      <div class="node"><div class="t">桶侧</div><div class="s">website 托管<br>策略 Allow * GetObject<br>生命周期 14 天清理</div></div>
-      <div class="arrow">CNAME<span class="a">→</span></div>
-      <div class="node"><div class="t">DNS</div><div class="s">自定义域名<br>归属 TXT 校验<br>_tos_verify</div></div>
-      <div class="arrow">绑定证书<span class="a">→</span></div>
-      <div class="node"><div class="t">TLS</div><div class="s">Let's Encrypt 免费签<br>证书中心托管<br>CertBound</div></div>
-      <div class="arrow">HTTPS 200<span class="a">→</span></div>
-      <div class="node hot"><div class="t">访客</div><div class="s">公网直达<br>浏览器直接预览<br>14 天自动过期</div></div>
-    </div>
+  <h2><span class="tag">ARCH</span>终态架构：现在它长这样</h2>
+  <p class="lead">发布 = 一条命令；过期 = 自动的；HTTPS = 免费的。<b>没有服务器，没有常驻进程，没有运维心智。</b></p>
+  <div class="svgbox">
+    <svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+      <defs>
+        <marker id="arrC" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3ddc84"/></marker>
+      </defs>
+      <!-- write side -->
+      <rect x="20" y="80" width="160" height="150" rx="14" fill="#151d27" stroke="#243040"/>
+      <text x="100" y="118" text-anchor="middle" font-size="26">✍️</text>
+      <text x="100" y="150" text-anchor="middle" fill="#dbe4ee" font-size="14.5" font-weight="700">写侧 · publish.py</text>
+      <text x="100" y="174" text-anchor="middle" fill="#8fa0b3" font-size="11.5">一条命令发页面</text>
+      <text x="100" y="192" text-anchor="middle" fill="#8fa0b3" font-size="11.5">内容哈希定路径</text>
+      <text x="100" y="210" text-anchor="middle" fill="#8fa0b3" font-size="11.5">重复发布不冲突</text>
+      <line x1="186" y1="155" x2="222" y2="155" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrC)"/>
+      <text x="204" y="142" text-anchor="middle" fill="#8fa0b3" font-size="11">put</text>
+      <!-- bucket -->
+      <rect x="228" y="80" width="180" height="150" rx="14" fill="#151d27" stroke="#ffb454" stroke-width="1.5"/>
+      <text x="318" y="118" text-anchor="middle" font-size="26">🗄️</text>
+      <text x="318" y="150" text-anchor="middle" fill="#dbe4ee" font-size="14.5" font-weight="700">TOS 桶</text>
+      <text x="318" y="174" text-anchor="middle" fill="#8fa0b3" font-size="11.5">网站托管模式</text>
+      <text x="318" y="192" text-anchor="middle" fill="#8fa0b3" font-size="11.5">策略：任何人可读</text>
+      <text x="318" y="210" text-anchor="middle" fill="#ffb454" font-size="11.5">14 天自动清空</text>
+      <line x1="414" y1="155" x2="450" y2="155" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrC)"/>
+      <text x="432" y="142" text-anchor="middle" fill="#8fa0b3" font-size="11">CNAME</text>
+      <!-- DNS -->
+      <rect x="456" y="80" width="150" height="150" rx="14" fill="#151d27" stroke="#5cb3ff" stroke-width="1.5"/>
+      <text x="531" y="118" text-anchor="middle" font-size="26">🚪</text>
+      <text x="531" y="150" text-anchor="middle" fill="#dbe4ee" font-size="14.5" font-weight="700">自定义域名</text>
+      <text x="531" y="174" text-anchor="middle" fill="#8fa0b3" font-size="11.5">page.denghao.online</text>
+      <text x="531" y="192" text-anchor="middle" fill="#8fa0b3" font-size="11.5">TXT 归属校验通过</text>
+      <text x="531" y="210" text-anchor="middle" fill="#8fa0b3" font-size="11.5">_tos_verify</text>
+      <line x1="612" y1="155" x2="648" y2="155" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrC)"/>
+      <text x="630" y="142" text-anchor="middle" fill="#8fa0b3" font-size="11">绑证书</text>
+      <!-- TLS -->
+      <rect x="654" y="80" width="150" height="150" rx="14" fill="#151d27" stroke="#b48cff" stroke-width="1.5"/>
+      <text x="729" y="118" text-anchor="middle" font-size="26">🛡️</text>
+      <text x="729" y="150" text-anchor="middle" fill="#dbe4ee" font-size="14.5" font-weight="700">HTTPS 证书</text>
+      <text x="729" y="174" text-anchor="middle" fill="#8fa0b3" font-size="11.5">Let's Encrypt 免费签</text>
+      <text x="729" y="192" text-anchor="middle" fill="#8fa0b3" font-size="11.5">证书中心托管</text>
+      <text x="729" y="210" text-anchor="middle" fill="#3ddc84" font-size="11.5">CertBound ✔</text>
+      <line x1="810" y1="155" x2="846" y2="155" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrC)"/>
+      <!-- visitor -->
+      <rect x="852" y="60" width="72" height="190" rx="14" fill="rgba(61,220,132,.08)" stroke="#3ddc84" stroke-width="1.5"/>
+      <text x="888" y="120" text-anchor="middle" font-size="24">👀</text>
+      <text x="888" y="152" text-anchor="middle" fill="#dbe4ee" font-size="13.5" font-weight="700">访客</text>
+      <text x="888" y="174" text-anchor="middle" fill="#8fa0b3" font-size="10.5">HTTPS 200</text>
+      <text x="888" y="192" text-anchor="middle" fill="#8fa0b3" font-size="10.5">直接预览</text>
+      <text x="888" y="210" text-anchor="middle" fill="#8fa0b3" font-size="10.5">14 天过期</text>
+      <!-- bottom notes -->
+      <g font-size="12" fill="#8fa0b3">
+        <rect x="20" y="262" width="286" height="46" rx="10" fill="#10161e" stroke="#243040"/>
+        <text x="163" y="281" text-anchor="middle" fill="#dbe4ee" font-weight="700">发布成本</text>
+        <text x="163" y="299" text-anchor="middle">一条命令，约 10 秒</text>
+        <rect x="326" y="262" width="286" height="46" rx="10" fill="#10161e" stroke="#243040"/>
+        <text x="469" y="281" text-anchor="middle" fill="#dbe4ee" font-weight="700">运维成本</text>
+        <text x="469" y="299" text-anchor="middle">零服务器 · 零常驻进程</text>
+        <rect x="632" y="262" width="292" height="46" rx="10" fill="#10161e" stroke="#243040"/>
+        <text x="778" y="281" text-anchor="middle" fill="#dbe4ee" font-weight="700">证书成本</text>
+        <text x="778" y="299" text-anchor="middle">¥0 · 90 天自动轮换</text>
+      </g>
+    </svg>
+    <div class="svgcap">图 4 · 终态架构全景：从写完 HTML 到访客看到绿锁，一共五站</div>
   </div>
+</section>
+</div>
+
+<div class="wrap">
+<section>
+  <h2><span class="tag">CERT</span>证书怎么做到 ¥0？五步全自动</h2>
+  <p class="lead">付费证书被余额拒单后，换成免费路线。这条链路全部由脚本驱动，90 天自动续期，人不用管。</p>
+  <div class="svgbox">
+    <svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+      <defs>
+        <marker id="arrD" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3ddc84"/></marker>
+      </defs>
+      <g>
+        <rect x="16" y="50" width="160" height="110" rx="14" fill="#151d27" stroke="#243040"/>
+        <text x="96" y="88" text-anchor="middle" font-size="24">🖨️</text>
+        <text x="96" y="116" text-anchor="middle" fill="#dbe4ee" font-size="13.5" font-weight="700">① acme.sh</text>
+        <text x="96" y="138" text-anchor="middle" fill="#8fa0b3" font-size="11">免费印证书的脚本</text>
+        <line x1="180" y1="105" x2="212" y2="105" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrD)"/>
+        <rect x="218" y="50" width="160" height="110" rx="14" fill="#151d27" stroke="#243040"/>
+        <text x="298" y="88" text-anchor="middle" font-size="24">📝</text>
+        <text x="298" y="116" text-anchor="middle" fill="#dbe4ee" font-size="13.5" font-weight="700">② DNS 加一条记录</text>
+        <text x="298" y="138" text-anchor="middle" fill="#8fa0b3" font-size="11">证明域名是你的</text>
+        <line x1="382" y1="105" x2="414" y2="105" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrD)"/>
+        <rect x="420" y="50" width="160" height="110" rx="14" fill="#151d27" stroke="#b48cff"/>
+        <text x="500" y="88" text-anchor="middle" font-size="24">✅</text>
+        <text x="500" y="116" text-anchor="middle" fill="#dbe4ee" font-size="13.5" font-weight="700">③ Let's Encrypt 签发</text>
+        <text x="500" y="138" text-anchor="middle" fill="#8fa0b3" font-size="11">验证通过 · 免费 ECC</text>
+        <line x1="584" y1="105" x2="616" y2="105" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrD)"/>
+        <rect x="622" y="50" width="150" height="110" rx="14" fill="#151d27" stroke="#243040"/>
+        <text x="697" y="88" text-anchor="middle" font-size="24">📥</text>
+        <text x="697" y="116" text-anchor="middle" fill="#dbe4ee" font-size="13.5" font-weight="700">④ 导入证书中心</text>
+        <text x="697" y="138" text-anchor="middle" fill="#8fa0b3" font-size="11">交给火山托管</text>
+        <line x1="776" y1="105" x2="808" y2="105" stroke="#3ddc84" stroke-width="2" marker-end="url(#arrD)"/>
+        <rect x="814" y="50" width="110" height="110" rx="14" fill="rgba(61,220,132,.08)" stroke="#3ddc84"/>
+        <text x="869" y="88" text-anchor="middle" font-size="24">🔒</text>
+        <text x="869" y="116" text-anchor="middle" fill="#3ddc84" font-size="13.5" font-weight="700">⑤ 绑定域名</text>
+        <text x="869" y="138" text-anchor="middle" fill="#8fa0b3" font-size="11">绿锁亮起</text>
+      </g>
+      <text x="470" y="192" text-anchor="middle" fill="#8fa0b3" font-size="12.5">月度巡检兜底：证书剩余 &lt; 30 天自动提醒续期（2027-03-16 到期）</text>
+    </svg>
+    <div class="svgcap">图 5 · 免费证书链路：印刷厂免费、验证全自动、托管和绑定走云 API</div>
+  </div>
+  <div class="plain">翻译：HTTPS 不是必须花钱买的商品——互联网有个公益机构（Let's Encrypt）免费发证书，前提是你能证明域名归你（第②步）。配上自动化脚本后，这套流程每 90 天自己跑一遍。</div>
 </section>
 
 <section>
-  <h2><span class="tag">LESSONS</span>沉淀出的五条方法论</h2>
-  <p class="lead">这次能赢不是因为运气，是因为每次拒绝都逼着把"我认为配好了"变成"我验证过配好了"。</p>
+  <h2><span class="tag">LESSONS</span>沉淀出的六条方法论</h2>
+  <p class="lead">这次能赢不是因为运气，是因为每次拒绝都逼着把「我认为配好了」变成「我验证过配好了」。</p>
   <div class="lessons">
     <div class="lesson"><b>① 分层鉴权清单</b><p>403 是同一个长相，来源可以是六层：IAM → 对象 ACL → 桶 ACL → 桶策略 → 桶级 PAB → 账号级 PAB。从内向外逐层排除，任何一层都不能跳。</p></div>
     <div class="lesson"><b>② 「独立两套开关」模式</b><p>PAB、证书授权都存在桶级/账号级两套互不通气的配置。只查一层必然漏——云产品文档尤其爱写桶级、不写账号级。</p></div>
@@ -229,7 +512,7 @@
 </div>
 
 <footer>
-  <p>Built with an AI agent + one ops engineer · <span class="mono">2026-12-17</span></p>
+  <p>Built with an AI agent + one ops engineer · <span class="mono">2026-12-17 · V2 图解故事版</span></p>
   <p class="mono" style="margin-top:6px; opacity:.6">本页由 tos-flash-publish 自动发布 · 14 天后自动过期 · 内容哈希寻址</p>
 </footer>
 </div>
